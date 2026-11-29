@@ -111,7 +111,9 @@
 .sa-figure-pos {
 	position: absolute;
 	left: calc(40 * var(--u));
-	top: calc(77 * var(--u));
+	/* 88 instead of the design's 77: the figure rests 11px below the edge,
+	   so the bob (8px up + slight tilt) never shows a gap underneath. */
+	top: calc(88 * var(--u));
 	width: calc(440 * var(--u));
 	height: calc(563 * var(--u));
 }
