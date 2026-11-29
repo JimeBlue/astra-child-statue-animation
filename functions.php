@@ -20,3 +20,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		CINTIA_CHILD_VERSION
 	);
 }, 15 );
+
+/**
+ * Hero statue animation: [hero_statue] shortcode and its CSS.
+ */
+require_once get_stylesheet_directory() . '/inc/hero-statue.php';
