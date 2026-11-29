@@ -340,7 +340,7 @@
 }
 
 /* ---------- Tablet and mobile: white panel on a blue band ----------
- * The hero container's side padding (32px tablet, 20px mobile) is
+ * The hero container's side padding (32px tablet, 20px mobile ≤767px) is
  * cancelled with negative margins so the band runs edge to edge.
  */
 @media (max-width: 1023px) {
@@ -373,7 +373,8 @@
 	}
 }
 
-@media (max-width: 560px) {
+/* Matches Elementor's mobile breakpoint (767px), where the hero padding is 20px. */
+@media (max-width: 767px) {
 	.sa-art {
 		margin: 0 -20px;
 		padding: 0 20px 28px;

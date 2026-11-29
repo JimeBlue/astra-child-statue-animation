@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CINTIA_CHILD_VERSION', '0.1.3' );
+define( 'CINTIA_CHILD_VERSION', '0.1.4' );
 
 /**
  * Load the child theme's stylesheet after Astra's.
