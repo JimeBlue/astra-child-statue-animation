@@ -337,13 +337,54 @@
 	50%      { transform: scale(.7); opacity: .4; }
 }
 
+/* ---------- Tablet and mobile: white panel on a blue band ----------
+ * The hero container's side padding (32px tablet, 20px mobile) is
+ * cancelled with negative margins so the band runs edge to edge.
+ */
+@media (max-width: 1023px) {
+	.sa-art {
+		--band: #1F6FEB;
+		position: relative;
+		margin: 0 -32px;
+		padding: 0 32px 40px;
+	}
+
+	.sa-art::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 30%;
+		bottom: 0;
+		background: var(--band);
+	}
+
+	.sa-panel {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
+		padding-top: 28px;
+		background: #FFFFFF;
+		overflow: hidden;
+	}
+}
+
+@media (max-width: 560px) {
+	.sa-art {
+		margin: 0 -20px;
+		padding: 0 20px 28px;
+	}
+}
+
 /* ---------- Stage size per breakpoint (from the Claude Design hero) ---------- */
 @media (max-width: 1100px) {
 	.sa-stage { max-width: 460px; }
 }
 
 @media (max-width: 1023px) {
-	.sa-stage { max-width: 540px; }
+	.sa-stage { max-width: 540px; margin-inline: 0; }
 }
 
 @media (max-width: 700px) {

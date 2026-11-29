@@ -58,7 +58,9 @@ add_shortcode( 'hero_statue', function () {
 
 	$bubble_path = 'M 48 26 C 90 0, 196 -2, 236 30 C 266 56, 262 130, 226 154 C 192 178, 110 180, 72 162 C 60 158, 50 152, 42 146 L 2 166 L 26 124 C 10 96, 16 48, 48 26 Z';
 
-	$html  = '<div class="sa-stage" role="img" aria-label="Pop-art Statue of Liberty in sunglasses raising a glass, with a speech bubble saying &quot;You can do it!&quot;">';
+	// .sa-art and .sa-panel only show on tablet and mobile (blue band + white panel).
+	$html  = '<div class="sa-art"><div class="sa-panel">';
+	$html .= '<div class="sa-stage" role="img" aria-label="Pop-art Statue of Liberty in sunglasses raising a glass, with a speech bubble saying &quot;You can do it!&quot;">';
 	$html .= '<div class="sa-scene" aria-hidden="true">';
 
 	// Yellow disc.
@@ -101,6 +103,7 @@ add_shortcode( 'hero_statue', function () {
 	$html .= '<span class="sa-flick-1"></span><span class="sa-flick-2"></span><span class="sa-flick-3"></span>';
 	$html .= '</div></div></div>';
 
+	$html .= '</div></div>';
 	$html .= '</div></div>';
 
 	return $html;
