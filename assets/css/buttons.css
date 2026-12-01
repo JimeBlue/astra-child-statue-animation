@@ -1,0 +1,98 @@
+/**
+ * Buttons – Quiet Primary design system
+ *
+ * Add the class in Elementor (Erweitert → Layout → CSS-Klassen):
+ *   qp-btn-primary    blue button  ("Book free trial lesson")
+ *   qp-btn-secondary  ink outline  ("See courses")
+ *
+ * Elementor keeps each button's normal look (colour, padding, radius).
+ * This file adds the states, so leave the Hover tab in Elementor empty:
+ *   - hover only on devices with a mouse/trackpad (no sticky hover on touch)
+ *   - pressed: 97% scale + darker colour, on every device
+ *   - keyboard focus ring
+ *   - reduced motion: no scaling
+ *
+ * !important is needed to beat Elementor's per-widget selectors.
+ */
+
+.qp-btn-primary .elementor-button,
+.qp-btn-secondary .elementor-button {
+	transition:
+		transform .1s ease,
+		background-color .15s ease,
+		border-color .15s ease,
+		color .15s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Hover: mouse and trackpad only ---------- */
+@media (hover: hover) {
+	/* Primary turns into a blue outline. */
+	.qp-btn-primary .elementor-button:hover {
+		background-color: transparent !important;
+		border-color: #1F6FEB !important;
+		color: #1A62D6 !important;
+	}
+
+	/* Secondary fills with ink. */
+	.qp-btn-secondary .elementor-button:hover {
+		background-color: #1F1E1C !important;
+		border-color: #1F1E1C !important;
+		color: #FFFFFF !important;
+	}
+}
+
+/* ---------- Touch: hover and focus look like the normal state ----------
+ * Phones "hover" on tap and keep it; this makes that invisible.
+ * It also neutralises hover colours Astra may add to Elementor buttons.
+ */
+@media (hover: none) {
+	.qp-btn-primary .elementor-button:hover,
+	.qp-btn-primary .elementor-button:focus {
+		background-color: #1F6FEB !important;
+		border-color: #1F6FEB !important;
+		color: #FFFFFF !important;
+	}
+
+	.qp-btn-secondary .elementor-button:hover,
+	.qp-btn-secondary .elementor-button:focus {
+		background-color: transparent !important;
+		border-color: #1F1E1C !important;
+		color: #1F1E1C !important;
+	}
+}
+
+/* ---------- Pressed: every device, only while touching/clicking ---------- */
+.qp-btn-primary .elementor-button:active {
+	transform: scale(.97);
+	background-color: #1557C0 !important;
+	border-color: #1557C0 !important;
+	color: #FFFFFF !important;
+}
+
+.qp-btn-secondary .elementor-button:active {
+	transform: scale(.97);
+	background-color: #1F1E1C !important;
+	border-color: #1F1E1C !important;
+	color: #FFFFFF !important;
+}
+
+/* ---------- Keyboard focus ---------- */
+.qp-btn-primary .elementor-button:focus-visible,
+.qp-btn-secondary .elementor-button:focus-visible {
+	outline: 2px solid #1F6FEB;
+	outline-offset: 2px;
+}
+
+/* ---------- Reduced motion: colour only, no shrinking ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.qp-btn-primary .elementor-button,
+	.qp-btn-secondary .elementor-button {
+		transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+	}
+
+	.qp-btn-primary .elementor-button:active,
+	.qp-btn-secondary .elementor-button:active {
+		transform: none;
+	}
+}

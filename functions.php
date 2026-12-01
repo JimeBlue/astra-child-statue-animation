@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CINTIA_CHILD_VERSION', '0.1.4' );
+define( 'CINTIA_CHILD_VERSION', '0.2.1' );
 
 /**
  * Load the child theme's stylesheet after Astra's.
@@ -18,6 +18,23 @@ add_action( 'wp_enqueue_scripts', function () {
 		get_stylesheet_uri(),
 		array( 'astra-theme-css' ),
 		CINTIA_CHILD_VERSION
+	);
+
+	// Button states (hover on mouse devices, pressed, focus) – every page.
+	wp_enqueue_style(
+		'cintia-buttons',
+		get_stylesheet_directory_uri() . '/assets/css/buttons.css',
+		array( 'cintia-child' ),
+		CINTIA_CHILD_VERSION
+	);
+
+	// Makes the pressed state (:active) work on iPhone/iPad.
+	wp_enqueue_script(
+		'cintia-touch-active',
+		get_stylesheet_directory_uri() . '/assets/js/touch-active.js',
+		array(),
+		CINTIA_CHILD_VERSION,
+		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 }, 15 );
 
