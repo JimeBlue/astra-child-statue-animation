@@ -4,6 +4,8 @@
  * Add the class in Elementor (Erweitert → Layout → CSS-Klassen):
  *   qp-btn-primary    blue button  ("Book free trial lesson")
  *   qp-btn-secondary  ink outline  ("See courses")
+ *   qp-btn-dark       ink fill     ("Book a lesson" in the header)
+ *   qp-btn-quiet      thin border  (EN language button in the header)
  *
  * Elementor keeps each button's normal look (colour, padding, radius).
  * This file adds the states, so leave the Hover tab in Elementor empty:
@@ -93,6 +95,86 @@
 
 	.qp-btn-primary .elementor-button:active,
 	.qp-btn-secondary .elementor-button:active {
+		transform: none;
+	}
+}
+
+/* ==========================================================
+ * Header buttons
+ * ========================================================== */
+
+.qp-btn-dark .elementor-button,
+.qp-btn-quiet .elementor-button {
+	transition:
+		transform .1s ease,
+		background-color .15s ease,
+		border-color .15s ease,
+		color .15s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+	/* Dark turns into an ink outline. */
+	.qp-btn-dark .elementor-button:hover {
+		background-color: transparent !important;
+		border-color: #1F1E1C !important;
+		color: #1F1E1C !important;
+	}
+
+	/* Quiet: the light border turns ink. */
+	.qp-btn-quiet .elementor-button:hover {
+		background-color: transparent !important;
+		border-color: #1F1E1C !important;
+		color: #1F1E1C !important;
+	}
+}
+
+@media (hover: none) {
+	.qp-btn-dark .elementor-button:hover,
+	.qp-btn-dark .elementor-button:focus {
+		background-color: #1F1E1C !important;
+		border-color: #1F1E1C !important;
+		color: #FFFFFF !important;
+	}
+
+	.qp-btn-quiet .elementor-button:hover,
+	.qp-btn-quiet .elementor-button:focus {
+		background-color: transparent !important;
+		border-color: #DAD7D0 !important;
+		color: #1F1E1C !important;
+	}
+}
+
+/* Pressed */
+.qp-btn-dark .elementor-button:active {
+	transform: scale(.97);
+	background-color: #4A4844 !important;
+	border-color: #4A4844 !important;
+	color: #FFFFFF !important;
+}
+
+.qp-btn-quiet .elementor-button:active {
+	transform: scale(.97);
+	background-color: #FBFAF8 !important;
+	border-color: #1F1E1C !important;
+	color: #1F1E1C !important;
+}
+
+/* Keyboard focus */
+.qp-btn-dark .elementor-button:focus-visible,
+.qp-btn-quiet .elementor-button:focus-visible {
+	outline: 2px solid #1F6FEB;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qp-btn-dark .elementor-button,
+	.qp-btn-quiet .elementor-button {
+		transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+	}
+
+	.qp-btn-dark .elementor-button:active,
+	.qp-btn-quiet .elementor-button:active {
 		transform: none;
 	}
 }

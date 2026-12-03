@@ -1,0 +1,69 @@
+/**
+ * Header – Quiet Primary design system
+ *
+ * Classes to add in Elementor (Erweitert → Layout → CSS-Klassen):
+ *   qp-nav         on the UAE Navigationsmenü widget
+ *   qp-icon-globe  on the EN button (swaps the Font Awesome globe for the
+ *                  outline globe from assets/img/icon-globe.svg)
+ *
+ * Active link: weight 600 + 2px underline 8px below the text.
+ *   - Real pages (About): WordPress adds .current-menu-item.
+ *   - Anchor links (Courses → /#courses): nav-scrollspy.js adds .is-active
+ *     while that section is on screen. WordPress would mark every anchor
+ *     link on the homepage as current, so those are excluded here.
+ */
+
+/* ---------- Nav links ---------- */
+.qp-nav .hfe-nav-menu .menu-item > a {
+	transition: color .15s ease;
+	text-decoration-line: none;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 8px;
+}
+
+.qp-nav .hfe-nav-menu .menu-item.current-menu-item > a:not([href*="#"]),
+.qp-nav .hfe-nav-menu .menu-item > a.is-active {
+	font-weight: 600;
+	color: #1F1E1C;
+	text-decoration-line: underline;
+}
+
+/* Hover only with a mouse/trackpad. */
+@media (hover: hover) {
+	.qp-nav .hfe-nav-menu .menu-item > a:hover {
+		color: #1A62D6;
+	}
+}
+
+/* Keyboard focus. */
+.qp-nav .hfe-nav-menu .menu-item > a:focus-visible {
+	outline: 2px solid #1F6FEB;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* ---------- Outline globe icon on the EN button ---------- */
+/* Elementor stretches the icon and text boxes; centre them vertically. */
+.qp-icon-globe .elementor-button-content-wrapper {
+	align-items: center;
+}
+
+.qp-icon-globe .elementor-button-icon {
+	display: flex;
+	align-items: center;
+}
+
+.qp-icon-globe .elementor-button-icon i,
+.qp-icon-globe .elementor-button-icon svg {
+	display: none;
+}
+
+.qp-icon-globe .elementor-button-icon::before {
+	content: "";
+	display: block;
+	width: 20px;
+	height: 20px;
+	background-color: currentColor;
+	-webkit-mask: url("../img/icon-globe.svg") center / contain no-repeat;
+	mask: url("../img/icon-globe.svg") center / contain no-repeat;
+}

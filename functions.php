@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CINTIA_CHILD_VERSION', '0.2.1' );
+define( 'CINTIA_CHILD_VERSION', '0.3.1' );
 
 /**
  * Load the child theme's stylesheet after Astra's.
@@ -26,6 +26,23 @@ add_action( 'wp_enqueue_scripts', function () {
 		get_stylesheet_directory_uri() . '/assets/css/buttons.css',
 		array( 'cintia-child' ),
 		CINTIA_CHILD_VERSION
+	);
+
+	// Header: nav active state, focus ring, outline globe icon.
+	wp_enqueue_style(
+		'cintia-header',
+		get_stylesheet_directory_uri() . '/assets/css/header.css',
+		array( 'cintia-child' ),
+		CINTIA_CHILD_VERSION
+	);
+
+	// Header: marks anchor links (Courses → /#courses) active while their section is on screen.
+	wp_enqueue_script(
+		'cintia-nav-scrollspy',
+		get_stylesheet_directory_uri() . '/assets/js/nav-scrollspy.js',
+		array(),
+		CINTIA_CHILD_VERSION,
+		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 
 	// Makes the pressed state (:active) work on iPhone/iPad.
